@@ -1,0 +1,75 @@
+/* RUNE DUEL 온라인 — 로비·대전 UI (기존 HUD 디자인 변수를 그대로 사용) */
+.test-panel { display: none !important; } /* 대전에서는 테스트 패널을 쓰지 않음 */
+
+#rd-lobby, #rd-result {
+  position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, #0a0f33cc 0%, #05071ae6 70%); backdrop-filter: blur(4px);
+  font-family: var(--font); color: var(--text); -webkit-user-select: text; user-select: text;
+}
+#rd-lobby.show, #rd-result.show { display: flex; }
+.rd-card {
+  width: min(420px, calc(100vw - 32px)); padding: 26px 26px 22px; border-radius: 16px;
+  background: var(--panel, #080c20ad); border: 1px solid var(--panel-border, #96b4ff33);
+  box-shadow: 0 10px 50px #000a, 0 0 40px #5a7cff22; text-align: center;
+}
+.rd-card h1 { margin: 0 0 2px; font-size: 26px; letter-spacing: .14em; color: #cfe0ff; text-shadow: 0 0 18px #6c8cff88; }
+.rd-card .sub { margin: 0 0 18px; font-size: 12px; color: var(--muted, #9aa7d6); letter-spacing: .08em; }
+.rd-card label { display: block; text-align: left; font-size: 11px; color: var(--muted, #9aa7d6); margin: 0 0 4px 2px; }
+.rd-card input {
+  width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 9px; font: inherit; font-size: 14px;
+  color: var(--text); background: #0b1030; border: 1px solid #96b4ff44; outline: none;
+}
+.rd-card input:focus { border-color: #8fb0ff; box-shadow: 0 0 0 2px #6c8cff44; }
+.rd-row { display: flex; gap: 8px; margin-top: 10px; }
+.rd-row > * { flex: 1; }
+.rd-btn {
+  padding: 11px 12px; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  color: #0a0820; background: linear-gradient(180deg, #a9c4ff, #7b9cff); border: 0; transition: filter .12s, transform .08s;
+}
+.rd-btn:hover { filter: brightness(1.12); } .rd-btn:active { transform: translateY(1px); }
+.rd-btn.alt { color: var(--text); background: #1a2252; border: 1px solid #96b4ff44; }
+.rd-btn:disabled { opacity: .45; cursor: default; filter: none; }
+.rd-msg { min-height: 18px; margin: 12px 0 0; font-size: 12px; color: #ffb0b0; }
+.rd-msg.ok { color: #9be7b4; }
+.rd-hint { margin-top: 14px; font-size: 11px; color: var(--muted, #9aa7d6); line-height: 1.7; }
+.rd-hint kbd { padding: 1px 5px; border-radius: 4px; background: #1a2252; border: 1px solid #96b4ff33; font: inherit; font-size: 10.5px; }
+.rd-code { margin: 14px 0 4px; font-size: 44px; font-weight: 800; letter-spacing: .3em; padding-left: .3em; color: #fff; text-shadow: 0 0 22px #6c8cffaa; cursor: pointer; }
+.rd-wait { font-size: 13px; color: var(--muted, #9aa7d6); }
+.rd-dots::after { content: ''; animation: rd-dots 1.4s steps(4) infinite; }
+@keyframes rd-dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+
+/* 대전 상단 스코어바 */
+#rd-bar {
+  position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 20; display: none; gap: 14px; align-items: center;
+  padding: 7px 16px; border-radius: 12px; background: var(--panel, #080c20ad); border: 1px solid var(--panel-border, #96b4ff33);
+  font-family: var(--font); color: var(--text); font-size: 13px; pointer-events: auto;
+}
+#rd-bar.show { display: flex; }
+#rd-bar .side { display: flex; flex-direction: column; gap: 4px; width: 190px; }
+#rd-bar .side.foe { align-items: flex-end; }
+#rd-bar .nm { font-weight: 700; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#rd-bar .me .nm { color: #9fd0ff; } #rd-bar .foe .nm { color: #ff9f9f; }
+#rd-bar .hp { width: 100%; height: 9px; border-radius: 5px; background: #0b1030; overflow: hidden; border: 1px solid #96b4ff33; }
+#rd-bar .hp i { display: block; height: 100%; width: 100%; transition: width .18s; }
+#rd-bar .me .hp i { background: linear-gradient(90deg, #4aa8ff, #8fe0ff); }
+#rd-bar .foe .hp i { background: linear-gradient(90deg, #ff6f6f, #ffb08f); margin-left: auto; }
+#rd-bar .mid { text-align: center; min-width: 96px; }
+#rd-bar .mid small { display: block; color: var(--muted, #9aa7d6); font-size: 10.5px; letter-spacing: .1em; }
+#rd-bar .pips { letter-spacing: 3px; font-size: 14px; }
+#rd-bar .pips .w { color: #ffd070; } #rd-bar .pips .l { color: #38406b; }
+#rd-bar button { margin-left: 4px; padding: 4px 9px; font-size: 11px; border-radius: 7px; cursor: pointer; color: var(--muted); background: #121a44; border: 1px solid #96b4ff33; font-family: inherit; }
+#rd-bar button:hover { color: #fff; }
+
+#rd-banner {
+  position: fixed; left: 0; right: 0; top: 30%; z-index: 30; text-align: center; pointer-events: none; display: none;
+  font-family: var(--font); font-weight: 800; color: #fff; text-shadow: 0 0 30px #6c8cffcc, 0 4px 0 #0a0820;
+}
+#rd-banner.show { display: block; animation: rd-pop .35s ease-out; }
+#rd-banner .big { font-size: clamp(54px, 9vw, 110px); letter-spacing: .08em; }
+#rd-banner .small { font-size: clamp(16px, 2.4vw, 26px); color: #cfe0ff; margin-top: 6px; letter-spacing: .12em; }
+@keyframes rd-pop { from { transform: scale(1.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+#rd-net { position: fixed; right: 10px; bottom: 8px; z-index: 20; font: 11px var(--font); color: var(--muted, #9aa7d6); opacity: .8; pointer-events: none; }
+#rd-result .big { font-size: 44px; font-weight: 800; margin: 4px 0 6px; letter-spacing: .1em; }
+#rd-result .win { color: #ffd070; text-shadow: 0 0 24px #ffb84a99; } #rd-result .lose { color: #ff9f9f; }
+#rd-result .score { font-size: 15px; color: var(--muted, #9aa7d6); margin-bottom: 14px; }
